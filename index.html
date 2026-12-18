@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booked Again | Past-customer campaigns for HVAC companies</title>
+<meta name="description" content="Booked Again writes text and email campaigns that bring an HVAC company's past customers back. I send them from your own software after you approve them. You pay $50 per booked job, capped at $1,500. No bookings, no bill.">
+<meta property="og:title" content="Booked Again">
+<meta property="og:description" content="Bring your past customers back. Pay only for jobs that get booked.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321201c'/%3E%3Cpath d='M19 33l8.5 8.5L45 23' fill='none' stroke='%23fdfdfc' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Tokens: sand neutral, roles not hex ---------- */
+  :root {
+    --ink-1: #fdfdfc; --ink-2: #f9f9f8; --ink-3: #f1f0ef; --ink-4: #e9e8e6; --ink-5: #e2e1de;
+    --ink-6: #dad9d6; --ink-7: #cfceca; --ink-9: #8d8d86; --ink-10: #82827c; --ink-11: #63635e; --ink-12: #21201c;
+    --green-3: #e9f6e9; --green-6: #b2ddb5; --green-9: #30a46c; --green-11: #218358;
+    --surface-top: #ffffff;
+    --ground: var(--ink-2);
+    --raised: var(--surface-top);
+    --primary-bg: var(--ink-12);
+    --primary-fg: var(--ink-1);
+    --primary-hover: color-mix(in oklab, var(--primary-bg) 93%, var(--primary-fg));
+    --focus-ring: var(--ink-10);
+    --line: var(--ink-6);
+
+    --shadow-ink: 33 32 28;
+    --shadow-button: 0 1px 2px 0 rgb(var(--shadow-ink) / .12), 0 0 0 1px rgb(var(--shadow-ink) / .08);
+    --shadow-primary: 0 0 0 1px var(--ground);
+    --shadow-card: 0 0 0 1px rgb(var(--shadow-ink) / .07), 0 1px 2px 0 rgb(var(--shadow-ink) / .12), 0 3px 4px -2px rgb(var(--shadow-ink) / .08);
+    --shadow-device: 0 0 0 1px rgb(var(--shadow-ink) / .07), 0 1px 2px 0 rgb(var(--shadow-ink) / .14), 0 6px 8px -4px rgb(var(--shadow-ink) / .14);
+    --shadow-badge: 0 1px 2px 0 color-mix(in srgb, currentColor 16%, transparent), 0 0 0 1px color-mix(in srgb, currentColor 14%, transparent);
+
+    --r-control: 8px;
+    --r-card: 12px;
+    --r-device: 28px;
+
+    --ease-out: cubic-bezier(.23, 1, .32, 1);
+    --ease-reveal: cubic-bezier(.16, 1, .3, 1);
+    --dur-hover: 150ms;
+
+    --gutter: 24px;
+    --max: 1120px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ink-1: #111110; --ink-2: #191918; --ink-3: #222221; --ink-4: #2a2a28; --ink-5: #31312e;
+      --ink-6: #3b3a37; --ink-7: #494844; --ink-9: #6f6d66; --ink-10: #7c7b74; --ink-11: #b5b3ad; --ink-12: #eeeeec;
+      --green-3: #132d21; --green-6: #20573e; --green-9: #30a46c; --green-11: #3dd68c;
+      --ground: #080807;
+      --raised: var(--ink-2);
+      --line: var(--ink-5);
+      --shadow-button: 0 0 0 0.5px var(--ink-7), 0 1px 2px 0 rgb(0 0 0 / .5);
+      --shadow-primary: 0 0 0 0.5px var(--primary-bg), 0 1px 2px 0 rgb(0 0 0 / .5);
+      --shadow-card: 0 0 0 0.5px var(--ink-6), 0 1px 2px 0 rgb(0 0 0 / .5), 0 3px 4px -2px rgb(0 0 0 / .4);
+      --shadow-device: 0 0 0 0.5px var(--ink-7), 0 1px 2px 0 rgb(0 0 0 / .5), 0 6px 8px -4px rgb(0 0 0 / .5);
+      --shadow-badge: 0 0 0 0.5px color-mix(in srgb, currentColor 34%, #000), 0 1px 2px 0 rgb(0 0 0 / .5);
+    }
+  }
+
+  /* ---------- Base ---------- */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink-12);
+    font: 500 18px/1.55 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.011em;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+  h1, h2, h3, p { margin: 0; font-weight: 500; }
+  h1, h2 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+  .soft { color: var(--ink-11); }
+  .num { font-variant-numeric: tabular-nums; }
+  :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    position: relative;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 20px;
+    border-radius: var(--r-control);
+    font: inherit; font-size: 16px; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap;
+    cursor: pointer; border: 0;
+    transition-property: background-color, transform;
+    transition-duration: var(--dur-hover);
+    transition-timing-function: var(--ease-out);
+  }
+  .btn:active { transform: scale(.97); }
+  .btn-primary { background: var(--primary-bg); color: var(--primary-fg); box-shadow: var(--shadow-primary); }
+  .btn-secondary { background: var(--raised); color: var(--ink-12); box-shadow: var(--shadow-button); }
+  .btn-small { height: 36px; padding: 0 14px; font-size: 15px; }
+  .btn-small::after { content: ""; position: absolute; inset: -4px; } /* 44px hit area */
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary:hover { background: var(--ink-1); }
+  }
+  .btn svg { width: 16px; height: 16px; transition: transform var(--dur-hover) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .btn:hover svg { transform: translateX(2px); } }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--ground) 86%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    box-shadow: 0 0.5px 0 0 transparent;
+    transition: box-shadow 200ms var(--ease-out);
+  }
+  header.scrolled { box-shadow: 0 0.5px 0 0 var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; text-decoration: none; letter-spacing: -0.02em; }
+  .logo-mark { width: 26px; height: 26px; border-radius: 7px; background: var(--ink-12); display: grid; place-items: center; }
+  .logo-mark svg { width: 14px; height: 14px; }
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav a.link { font-size: 15px; color: var(--ink-11); text-decoration: none; padding: 10px 12px; border-radius: var(--r-control); transition: color var(--dur-hover) var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { nav a.link:hover { color: var(--ink-12); } }
+  nav .btn { margin-left: 8px; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 72px 0 112px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 64px; align-items: center; }
+  h1 {
+    font-size: clamp(42px, 6.4vw, 80px);
+    line-height: .98;
+    letter-spacing: -0.045em;
+  }
+  h1 .soft { color: var(--ink-10); }
+  .lead { margin-top: 28px; font-size: 20px; line-height: 1.5; color: var(--ink-11); max-width: 30em; }
+  .actions { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .terms { margin: 36px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15px; color: var(--ink-11); }
+  .terms li { display: inline-flex; align-items: center; gap: 8px; }
+  .terms svg { width: 16px; height: 16px; color: var(--green-11); flex: none; }
+
+  /* device: outer 28 = inner 16 + 12 padding */
+  .device {
+    width: 100%; max-width: 360px; justify-self: end;
+    background: var(--raised); border-radius: var(--r-device); padding: 12px;
+    box-shadow: var(--shadow-device);
+  }
+  .screen { background: var(--ink-2); border-radius: 16px; padding: 18px 14px 16px; }
+  .chat-head { text-align: center; padding-bottom: 14px; margin-bottom: 14px; box-shadow: 0 0.5px 0 0 var(--line); }
+  .avatar-sm { width: 36px; height: 36px; border-radius: 50%; margin: 0 auto 6px; background: var(--ink-4); display: grid; place-items: center; font-size: 14px; color: var(--ink-11); }
+  .chat-head b { display: block; font-weight: 500; font-size: 14px; }
+  .chat-head small { font-size: 12px; color: var(--ink-10); }
+  .bubble { font-size: 15px; line-height: 1.42; padding: 10px 13px; border-radius: 18px 18px 18px 6px; background: var(--raised); box-shadow: var(--shadow-button); max-width: 88%; margin-bottom: 8px; letter-spacing: -0.006em; }
+  .bubble.out { margin-left: auto; width: fit-content; border-radius: 18px 18px 6px 18px; background: var(--primary-bg); color: var(--primary-fg); box-shadow: none; }
+  .stamp { text-align: center; font-size: 12px; color: var(--ink-10); margin: 14px 0 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 11px; border-radius: 999px;
+    background: var(--green-3); color: var(--green-11); box-shadow: var(--shadow-badge); font-size: 13px;
+  }
+  .badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--green-9); }
+  .booked-row { display: flex; justify-content: center; margin-top: 6px; }
+  .device-note { text-align: center; font-size: 13px; color: var(--ink-10); margin-top: 12px; }
+
+  /* ---------- Sections ---------- */
+  section { padding: 112px 0; }
+  .section-title { font-size: clamp(32px, 4.2vw, 52px); line-height: 1.04; letter-spacing: -0.035em; max-width: 16em; }
+  .section-desc { margin-top: 16px; font-size: 19px; color: var(--ink-11); max-width: 34em; }
+
+  /* How: a numbered row with hairlines, no cards */
+  .how { background: var(--surface-top); box-shadow: 0 -0.5px 0 0 var(--line), 0 0.5px 0 0 var(--line); }
+  @media (prefers-color-scheme: dark) { .how { background: var(--ink-1); } }
+  .steps { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; counter-reset: step; }
+  .step { padding: 28px 32px 0 0; box-shadow: inset 0 0.5px 0 0 var(--line); }
+  .step + .step { padding-left: 32px; box-shadow: inset 0 0.5px 0 0 var(--line), inset 0.5px 0 0 0 var(--line); }
+  .step-n { font-size: 15px; color: var(--ink-10); margin-bottom: 40px; }
+  .step h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .step p { font-size: 17px; color: var(--ink-11); }
+
+  /* Why: split, sticky title */
+  .split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+  .split .sticky { position: sticky; top: 112px; }
+  .reasons { list-style: none; margin: 0; padding: 0; }
+  .reasons li { padding: 28px 0; box-shadow: inset 0 -0.5px 0 0 var(--line); }
+  .reasons li:first-child { padding-top: 0; }
+  .reasons h3 { font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .reasons p { color: var(--ink-11); font-size: 17px; }
+
+  /* Pricing: number-forward */
+  .pricing { padding-top: 0; }
+  .price-card {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: end;
+    background: var(--raised); border-radius: 20px; box-shadow: var(--shadow-card); padding: 56px;
+  }
+  .price-figure { font-size: clamp(96px, 15vw, 200px); line-height: .82; letter-spacing: -0.06em; }
+  .price-figure sup { font-size: .32em; letter-spacing: 0; vertical-align: top; position: relative; top: .3em; margin-right: .06em; color: var(--ink-10); }
+  .price-label { margin-top: 20px; font-size: 19px; color: var(--ink-11); }
+  .price-list { list-style: none; margin: 0; padding: 0; }
+  .price-list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; box-shadow: inset 0 -0.5px 0 0 var(--line); font-size: 17px; }
+  .price-list li:last-child { box-shadow: none; }
+  .price-list span:first-child { color: var(--ink-11); }
+  .price-list span:last-child { text-align: right; }
+
+  /* Sample: one conversation over ten days */
+  .sample-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+  .thread { background: var(--raised); border-radius: 20px; box-shadow: var(--shadow-card); padding: 8px 28px 28px; }
+  .thread .stamp { margin: 24px 0 12px; text-align: left; }
+  .thread .bubble { background: var(--ink-3); box-shadow: none; max-width: 100%; }
+  .var { color: var(--ink-10); }
+  .note-list { margin-top: 32px; list-style: none; padding: 0; display: grid; gap: 14px; }
+  .note-list li { display: flex; gap: 12px; font-size: 17px; color: var(--ink-11); }
+  .note-list svg { width: 18px; height: 18px; flex: none; margin-top: 4px; color: var(--ink-12); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 64px; align-items: start; max-width: 960px; }
+  .portrait {
+    width: 200px; aspect-ratio: 4 / 5; border-radius: var(--r-card); background: var(--ink-3);
+    display: grid; place-items: center; font-size: 64px; letter-spacing: -0.04em; color: var(--ink-9); overflow: hidden;
+    outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px;
+  }
+  @media (prefers-color-scheme: dark) { .portrait { outline-color: rgb(255 255 255 / .1); } }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; }
+  .about .section-title { font-size: clamp(30px, 3.6vw, 44px); }
+  .about p { margin-top: 18px; font-size: 19px; color: var(--ink-11); max-width: 32em; }
+  .about p:first-of-type { color: var(--ink-12); }
+
+  /* FAQ */
+  .faq-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 64px; align-items: start; }
+  details { box-shadow: inset 0 -0.5px 0 0 var(--line); }
+  details:first-child { box-shadow: inset 0 0.5px 0 0 var(--line), inset 0 -0.5px 0 0 var(--line); }
+  summary {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 22px 0; min-height: 44px; cursor: pointer; list-style: none; font-size: 18px; letter-spacing: -0.015em;
+  }
+  summary::-webkit-details-marker { display: none; }
+  .chev { width: 18px; height: 18px; color: var(--ink-10); flex: none; transition: transform 200ms var(--ease-out); }
+  details[open] .chev { transform: rotate(180deg); }
+  details p { padding: 0 40px 24px 0; color: var(--ink-11); font-size: 17px; }
+
+  /* Closing: inverted band, full bleed */
+  .closing { background: var(--ink-12); color: var(--ink-1); padding: 128px 0; }
+  .closing .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 48px; align-items: end; }
+  .closing .section-title { max-width: 13em; }
+  .closing .section-desc { color: color-mix(in srgb, var(--ink-1) 70%, var(--ink-12)); }
+  .closing .btn-primary { background: var(--ink-1); color: var(--ink-12); box-shadow: none; }
+  @media (hover: hover) and (pointer: fine) { .closing .btn-primary:hover { background: color-mix(in oklab, var(--ink-1) 90%, var(--ink-12)); } }
+  .closing .mail { display: inline-block; margin-top: 16px; font-size: 15px; color: color-mix(in srgb, var(--ink-1) 70%, var(--ink-12)); text-underline-offset: 3px; word-break: break-all; }
+  .closing-cta { justify-self: end; text-align: right; }
+
+  footer { background: var(--ink-12); color: color-mix(in srgb, var(--ink-1) 55%, var(--ink-12)); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 28px; padding-bottom: 40px; box-shadow: inset 0 0.5px 0 0 color-mix(in srgb, var(--ink-1) 14%, var(--ink-12)); }
+  footer a { text-underline-offset: 3px; }
+
+  /* ---------- Motion: reveal once, reduced-motion safe ---------- */
+  .js .reveal { opacity: 0; transform: translateY(24px); }
+  .js .reveal.in {
+    opacity: 1; transform: none;
+    transition-property: opacity, transform;
+    transition-duration: 700ms;
+    transition-timing-function: var(--ease-reveal);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { transform: none; }
+    .js .reveal.in { transition-property: opacity; transition-duration: 200ms; transition-delay: 0ms; }
+    .btn:active { transform: none; }
+  }
+
+  /* ---------- Phone ---------- */
+  @media (max-width: 900px) {
+    .hero-grid, .split, .sample-grid, .faq-grid, .closing .wrap { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .device { justify-self: start; }
+    .split .sticky { position: static; }
+    .price-card { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 36px 28px; }
+    .closing-cta { justify-self: start; text-align: left; }
+  }
+  @media (max-width: 767px) {
+    :root { --gutter: 20px; }
+    body { font-size: 17px; }
+    .hero { padding: 40px 0 80px; }
+    section { padding: 80px 0; }
+    .closing { padding: 88px 0; }
+    nav a.link { display: none; }
+    .lead { font-size: 18px; }
+    .actions { flex-direction: column; }
+    .actions .btn { width: 100%; height: 52px; }
+    .closing .btn { width: 100%; height: 52px; }
+    .closing-cta { width: 100%; }
+    .steps { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+    .step, .step + .step { padding: 24px 0 28px; box-shadow: inset 0 0.5px 0 0 var(--line); }
+    .step-n { margin-bottom: 16px; }
+    .about { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .portrait { width: 140px; font-size: 48px; }
+    .bubble { font-size: 15px; }
+    .price-list li, .note-list li, .reasons p, .step p, details p { font-size: 16px; }
+    .device { max-width: none; }
+  }
+</style>
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header id="header">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Booked Again, back to top">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="var(--ink-1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      Booked Again
+    </a>
+    <nav aria-label="Main">
+      <a class="link" href="#how">How it works</a>
+      <a class="link" href="#pricing">Pricing</a>
+      <a class="link" href="#faq">Questions</a>
+      <a class="btn btn-secondary btn-small" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>Your past customers are your easiest jobs. <span class="soft">I help you book them again.</span></h1>
+      <p class="lead">A short text and email campaign for HVAC companies, sent from the software you already use. You pay only for the jobs it books.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#contact">Get a free sample campaign <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-secondary" href="#how">See how it works</a>
+      </div>
+      <ul class="terms" aria-label="Terms">
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg>$0 upfront</li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span><span class="num">$50</span> per booked job</span></li>
+        <li><svg aria-hidden="true"><use href="#i-check"/></svg><span>Capped at <span class="num">$1,500</span></span></li>
+      </ul>
+    </div>
+
+    <figure class="device" style="margin:0" aria-label="Example text conversation">
+      <div class="screen">
+        <div class="chat-head">
+          <div class="avatar-sm" aria-hidden="true">YC</div>
+          <b>Your Company</b>
+          <small>Your usual business number</small>
+        </div>
+        <div class="bubble">Hi Sarah, it's Mike from Your Company. We serviced your furnace a while back. Past customers get a winter safety check for $79 instead of $149 this month. Want a spot? Reply YES. Reply STOP to opt out.</div>
+        <div class="bubble out">Yes please, Thursday?</div>
+        <div class="bubble">Thursday at 10am or 2pm?</div>
+        <div class="bubble out">10 works</div>
+        <div class="booked-row"><span class="badge"><i></i>Booked · Thu 10:00</span></div>
+      </div>
+      <figcaption class="device-note">Example conversation. You set the offer and the price.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2 class="section-title reveal">Three steps, about two weeks, nothing to install.</h2>
+    <div class="steps">
+      <div class="step reveal" style="--i:0">
+        <div class="step-n num">01</div>
+        <h3>I write the campaign</h3>
+        <p>A 10-day sequence of texts and an email, built around an offer you pick, like a winter safety check. You approve every word before anything goes out.</p>
+      </div>
+      <div class="step reveal" style="--i:1">
+        <div class="step-n num">02</div>
+        <h3>I send it from your system</h3>
+        <p>You give me a temporary login to Housecall Pro, Jobber, ServiceTitan or similar. Customers see your name and number, and replies come straight to your office.</p>
+      </div>
+      <div class="step reveal" style="--i:2">
+        <div class="step-n num">03</div>
+        <h3>You pay for booked jobs only</h3>
+        <p>Campaign jobs get a tag in your software. On day 14 we count them together, and you pay $50 for each one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="sticky">
+      <h2 class="section-title reveal">The jobs you're missing are already in your system.</h2>
+    </div>
+    <ul class="reasons">
+      <li class="reveal">
+        <h3>They already trust you</h3>
+        <p>Your techs have been in their home. A friendly text from you lands very differently from an ad by a stranger.</p>
+      </li>
+      <li class="reveal">
+        <h3>Most shops never write to them again</h3>
+        <p>Hundreds of past customers sit in the software until something breaks. Then they call whoever shows up first on Google.</p>
+      </li>
+      <li class="reveal">
+        <h3>Trying it costs you nothing</h3>
+        <p>No ad spend, no setup fee, no contract. If the campaign books nothing, you owe nothing.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="price-card reveal">
+      <div>
+        <div class="price-figure num" aria-label="50 dollars"><sup>$</sup>50</div>
+        <p class="price-label">per booked job. Nothing upfront, and nothing at all if it books nothing.</p>
+      </div>
+      <ul class="price-list">
+        <li><span>Upfront</span><span class="num">$0</span></li>
+        <li><span>Most you'll pay per campaign</span><span class="num">$1,500</span></li>
+        <li><span>A job counts when</span><span>It's on your calendar</span></li>
+        <li><span>Invoice</span><span>Day 14, due in 7 days</span></li>
+        <li><span>Stopping</span><span>Either of us, any time</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap sample-grid">
+    <div>
+      <h2 class="section-title reveal">What your customers receive.</h2>
+      <p class="section-desc reveal">Three texts from a winter safety check campaign. Every message is written for your company, your offer and your prices.</p>
+      <ul class="note-list">
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg>Only customers you've served before</li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg>"Reply STOP to opt out" in every text</li>
+        <li class="reveal"><svg aria-hidden="true"><use href="#i-check"/></svg>Sent between 9am and 8pm their time</li>
+      </ul>
+    </div>
+    <div class="thread reveal" aria-label="Sample campaign texts">
+      <div class="stamp">Day 1</div>
+      <div class="bubble">Hi <span class="var">{first name}</span>, it's <span class="var">{your name}</span> from <span class="var">{your company}</span>. We serviced your system a while back. We're booking winter safety checks this month. Normally $149, past customers get it for $79. Want me to save you a spot? Reply YES. Reply STOP to opt out.</div>
+      <div class="stamp">Day 3</div>
+      <div class="bubble"><span class="var">{first name}</span>, just a heads-up: we've only got a few of the $79 safety checks left this month. Want one? Reply YES and we'll text you times.</div>
+      <div class="stamp">Day 10</div>
+      <div class="bubble">Last call on the $79 checks, <span class="var">{first name}</span>. After Friday it's back to $149. Reply YES to grab one, or STOP if you're all set.</div>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="padding-top:0">
+  <div class="wrap about">
+    <div class="portrait reveal" aria-hidden="true">A</div>
+    <div>
+      <h2 class="section-title reveal">Hi, I'm Aymane.</h2>
+      <p class="reveal">I'm the founder of Booked Again, based in Morocco. My background is in marketing funnels, and I focus on one thing: getting HVAC companies more booked jobs from the customers they already have.</p>
+      <p class="reveal">The idea is simple: give US HVAC companies a way to win back past customers without paying for ads or taking a risk. That's why you pay only for the jobs it books. You deal with me directly, from the first email to the day-14 count.</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <h2 class="section-title reveal">Questions owners ask.</h2>
+    <div class="reveal">
+      <details>
+        <summary>What software do I need?<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Whatever you already use to run the business, as long as it can send a text or email to a list of customers. Housecall Pro, Jobber and ServiceTitan all can. If yours only sends email, we run an email-only campaign.</p>
+      </details>
+      <details>
+        <summary>Do you get access to my customers?<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Only for the campaign. You give me a temporary login to your software, I use your customer list for this campaign alone and never copy or keep it, and you remove my access on day 14.</p>
+      </details>
+      <details>
+        <summary>How do you count booked jobs?<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>We agree on a tag or promo code, for example WINTER79, and your office adds it to every job booked from the campaign. I can see the tagged jobs in your software, so on day 14 we go through them together, and that's the count.</p>
+      </details>
+      <details>
+        <summary>What if it books nothing?<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Then you owe nothing. Your only cost is a few minutes to approve the messages.</p>
+      </details>
+      <details>
+        <summary>Who answers the replies?<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>Your office, since replies come to your number and inbox. I give your team a short reply script so booking takes seconds.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 class="section-title reveal">Want to see the campaign I'd write for your company?</h2>
+      <p class="section-desc reveal">Send your company name and the offer you'd like to run. I'll reply with a free sample campaign.</p>
+    </div>
+    <div class="closing-cta reveal">
+      <a class="btn btn-primary" href="mailto:aymane.bookedagain@gmail.com?subject=Sample%20campaign%20for%20my%20company">Email me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><br>
+      <a class="mail" href="mailto:aymane.bookedagain@gmail.com">aymane.bookedagain@gmail.com</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>&copy; <span id="year">2026</span> Booked Again · Morocco</div>
+    <div><a href="mailto:aymane.bookedagain@gmail.com">aymane.bookedagain@gmail.com</a></div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Header hairline appears once the page has scrolled
+  var header = document.getElementById("header");
+  var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // Reveal each block once as it enters the viewport
+  var items = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  } else {
+    items.forEach(function (el) { el.classList.add("in"); });
+  }
+</script>
+</body>
+</html>
