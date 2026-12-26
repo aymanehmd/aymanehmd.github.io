@@ -8,6 +8,10 @@
 <meta property="og:title" content="Booked Again">
 <meta property="og:description" content="Bring your past customers back. Pay only for jobs that get booked.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://bookedagain.me/">
+<meta property="og:site_name" content="Booked Again">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://bookedagain.me/">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2321201c'/%3E%3Cpath d='M19 33l8.5 8.5L45 23' fill='none' stroke='%23fdfdfc' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,6 +23,7 @@
     --ink-1: #fdfdfc; --ink-2: #f9f9f8; --ink-3: #f1f0ef; --ink-4: #e9e8e6; --ink-5: #e2e1de;
     --ink-6: #dad9d6; --ink-7: #cfceca; --ink-9: #8d8d86; --ink-10: #82827c; --ink-11: #63635e; --ink-12: #21201c;
     --green-3: #e9f6e9; --green-6: #b2ddb5; --green-9: #30a46c; --green-11: #218358;
+    --red-11: #ce2c31;
     --surface-top: #ffffff;
     --ground: var(--ink-2);
     --raised: var(--surface-top);
@@ -51,6 +56,7 @@
       --ink-1: #111110; --ink-2: #191918; --ink-3: #222221; --ink-4: #2a2a28; --ink-5: #31312e;
       --ink-6: #3b3a37; --ink-7: #494844; --ink-9: #6f6d66; --ink-10: #7c7b74; --ink-11: #b5b3ad; --ink-12: #eeeeec;
       --green-3: #132d21; --green-6: #20573e; --green-9: #30a46c; --green-11: #3dd68c;
+      --red-11: #ff9592;
       --ground: #080807;
       --raised: var(--ink-2);
       --line: var(--ink-5);
@@ -239,17 +245,51 @@
 
   /* Closing: inverted band, full bleed */
   .closing { background: var(--ink-12); color: var(--ink-1); padding: 128px 0; }
-  .closing .wrap { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr); gap: 48px; align-items: end; }
+  .closing .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
   .closing .section-title { max-width: 13em; }
   .closing .section-desc { color: color-mix(in srgb, var(--ink-1) 70%, var(--ink-12)); }
-  .closing .btn-primary { background: var(--ink-1); color: var(--ink-12); box-shadow: none; }
-  @media (hover: hover) and (pointer: fine) { .closing .btn-primary:hover { background: color-mix(in oklab, var(--ink-1) 90%, var(--ink-12)); } }
-  .closing .mail { display: inline-block; margin-top: 16px; font-size: 15px; color: color-mix(in srgb, var(--ink-1) 70%, var(--ink-12)); text-underline-offset: 3px; word-break: break-all; }
-  .closing-cta { justify-self: end; text-align: right; }
+  .closing-alt { margin-top: 28px; font-size: 16px; color: color-mix(in srgb, var(--ink-1) 70%, var(--ink-12)); }
+  .closing-alt a { color: var(--ink-1); text-underline-offset: 3px; word-break: break-all; }
+
+  /* Contact form: a raised card on the inverted band, fields are wells */
+  .form-card {
+    background: var(--raised); color: var(--ink-12); border-radius: 20px; box-shadow: var(--shadow-card); padding: 32px;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 16px;
+  }
+  .field { display: grid; gap: 6px; min-width: 0; }
+  .field.full, .form-card .btn, .form-status, .form-done { grid-column: 1 / -1; }
+  .field label { font-size: 14px; color: var(--ink-11); }
+  .field label small { font-size: 13px; color: var(--ink-10); }
+  .field input, .field select, .field textarea {
+    width: 100%; height: 48px; padding: 0 14px; border: 0; border-radius: var(--r-control);
+    background: var(--ink-3); color: var(--ink-12); font: inherit; font-size: 16px; letter-spacing: -0.01em;
+    transition: background-color var(--dur-hover) var(--ease-out), box-shadow var(--dur-hover) var(--ease-out);
+  }
+  .field textarea { height: auto; min-height: 96px; padding: 12px 14px; line-height: 1.45; resize: vertical; }
+  .field select {
+    appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 6l4 4 4-4' fill='none' stroke='%2382827c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+  }
+  .field ::placeholder, .field select:has(option[value=""]:checked) { color: var(--ink-9); }
+  .field option { color: var(--ink-12); }
+  .field input:focus, .field select:focus, .field textarea:focus { background-color: var(--ink-4); }
+  .field input:user-invalid, .field select:user-invalid { box-shadow: 0 0 0 1px var(--red-11); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-card .btn { width: 100%; margin-top: 6px; }
+  .form-card .btn[disabled] { opacity: .6; cursor: default; }
+  .form-status { font-size: 14px; color: var(--red-11); min-height: 0; }
+  .form-status:empty { display: none; }
+  .form-done { display: none; padding: 24px 0 8px; }
+  .form-done h3 { font-size: 22px; letter-spacing: -0.02em; margin-bottom: 8px; }
+  .form-done p { color: var(--ink-11); font-size: 17px; }
+  .form-card.sent > :not(.form-done) { display: none; }
+  .form-card.sent .form-done { display: block; }
 
   footer { background: var(--ink-12); color: color-mix(in srgb, var(--ink-1) 55%, var(--ink-12)); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 28px; padding-bottom: 40px; box-shadow: inset 0 0.5px 0 0 color-mix(in srgb, var(--ink-1) 14%, var(--ink-12)); }
   footer a { text-underline-offset: 3px; }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
   /* ---------- Motion: reveal once, reduced-motion safe ---------- */
   .js .reveal { opacity: 0; transform: translateY(24px); }
@@ -273,7 +313,6 @@
     .device { justify-self: start; }
     .split .sticky { position: static; }
     .price-card { grid-template-columns: minmax(0, 1fr); gap: 36px; padding: 36px 28px; }
-    .closing-cta { justify-self: start; text-align: left; }
   }
   @media (max-width: 767px) {
     :root { --gutter: 20px; }
@@ -285,8 +324,8 @@
     .lead { font-size: 18px; }
     .actions { flex-direction: column; }
     .actions .btn { width: 100%; height: 52px; }
-    .closing .btn { width: 100%; height: 52px; }
-    .closing-cta { width: 100%; }
+    .form-card { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
+    .form-card .btn { height: 52px; }
     .steps { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
     .step, .step + .step { padding: 24px 0 28px; box-shadow: inset 0 0.5px 0 0 var(--line); }
     .step-n { margin-bottom: 16px; }
@@ -375,7 +414,7 @@
       <div class="step reveal" style="--i:2">
         <div class="step-n num">03</div>
         <h3>You pay for booked jobs only</h3>
-        <p>Campaign jobs get a tag in your software. On day 14 we count them together, and you pay $50 for each one.</p>
+        <p>Campaign jobs get a tag in your software. You pay $50 for each one your team completes, counted on day 14 and again on day 30. No-shows and cancellations are free.</p>
       </div>
     </div>
   </div>
@@ -408,13 +447,14 @@
     <div class="price-card reveal">
       <div>
         <div class="price-figure num" aria-label="50 dollars"><sup>$</sup>50</div>
-        <p class="price-label">per booked job. Nothing upfront, and nothing at all if it books nothing.</p>
+        <p class="price-label">per completed job. Nothing upfront, and nothing at all if it books nothing.</p>
       </div>
       <ul class="price-list">
         <li><span>Upfront</span><span class="num">$0</span></li>
         <li><span>Most you'll pay per campaign</span><span class="num">$1,500</span></li>
-        <li><span>A job counts when</span><span>It's on your calendar</span></li>
-        <li><span>Invoice</span><span>Day 14, due in 7 days</span></li>
+        <li><span>A job counts when</span><span>It's completed</span></li>
+        <li><span>No-shows and cancellations</span><span>Not billed</span></li>
+        <li><span>Invoices</span><span>Day 14 and day 30, due in 7 days</span></li>
         <li><span>Stopping</span><span>Either of us, any time</span></li>
       </ul>
     </div>
@@ -449,7 +489,7 @@
     <div>
       <h2 class="section-title reveal">Hi, I'm Aymane.</h2>
       <p class="reveal">I'm the founder of Booked Again. My background is in marketing funnels, and I focus on one thing: getting HVAC companies more booked jobs from the customers they already have.</p>
-      <p class="reveal">The idea is simple: give US HVAC companies a way to win back past customers without paying for ads or taking a risk. That's why you pay only for the jobs it books. You deal with me directly, from the first email to the day-14 count.</p>
+      <p class="reveal">The idea is simple: give US HVAC companies a way to win back past customers without paying for ads or taking a risk. That's why you pay only for the jobs it books. You deal with me directly, from the first email to the final count.</p>
     </div>
   </div>
 </section>
@@ -468,7 +508,11 @@
       </details>
       <details>
         <summary>How do you count booked jobs?<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
-        <p>We agree on a tag or promo code, for example WINTER79, and your office adds it to every job booked from the campaign. I can see the tagged jobs in your software, so on day 14 we go through them together, and that's the count.</p>
+        <p>We agree on a tag or promo code, for example WINTER79, and your office adds it to every job booked from the campaign. Only completed jobs count; no-shows and cancellations are never billed. On day 14 we go through the completed tagged jobs together. On day 30 you send me a screenshot of the ones completed since, and that's the final count.</p>
+      </details>
+      <details>
+        <summary>Is texting my past customers allowed?<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+        <p>We only text people who have already been your customers, from your own business number registered for business texting (A2P 10DLC, which your software's texting feature handles; if it isn't set up yet, I'll walk you through it before anything is sent). Every text says "Reply STOP to opt out", anyone who opts out is removed right away, and messages only go out between 9am and 8pm their time.</p>
       </details>
       <details>
         <summary>What if it books nothing?<svg class="chev" aria-hidden="true"><use href="#i-chev"/></svg></summary>
@@ -486,12 +530,64 @@
   <div class="wrap">
     <div>
       <h2 class="section-title reveal">Want to see the campaign I'd write for your company?</h2>
-      <p class="section-desc reveal">Send your company name and the offer you'd like to run. I'll reply with a free sample campaign.</p>
+      <p class="section-desc reveal">Tell me a little about your company and the offer you'd like to run. I'll reply with a free sample campaign written for you.</p>
+      <p class="closing-alt reveal">Prefer email? <a href="mailto:aymane@bookedagain.me?subject=Sample%20campaign%20for%20my%20company">aymane@bookedagain.me</a></p>
     </div>
-    <div class="closing-cta reveal">
-      <a class="btn btn-primary" href="mailto:aymane@bookedagain.me?subject=Sample%20campaign%20for%20my%20company">Email me <svg aria-hidden="true"><use href="#i-arrow"/></svg></a><br>
-      <a class="mail" href="mailto:aymane@bookedagain.me">aymane@bookedagain.me</a>
-    </div>
+    <!-- Formspree: replace YOUR_FORM_ID with the form's ID from formspree.io before publishing. -->
+    <form class="form-card reveal" id="sample-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-label="Ask for a free sample campaign">
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="f-company">Company</label>
+        <input id="f-company" name="company" type="text" autocomplete="organization" required>
+      </div>
+      <div class="field">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="f-phone">Phone <small>(optional)</small></label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="f-software">Software you use</label>
+        <select id="f-software" name="software">
+          <option value="">Choose one</option>
+          <option>Housecall Pro</option>
+          <option>Jobber</option>
+          <option>ServiceTitan</option>
+          <option>FieldEdge</option>
+          <option>Other</option>
+          <option>None</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-size">Past customers, roughly</label>
+        <select id="f-size" name="past_customers">
+          <option value="">Choose one</option>
+          <option>Under 500</option>
+          <option>500 to 1,500</option>
+          <option>1,500 to 5,000</option>
+          <option>Over 5,000</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="f-offer">Offer you'd like to run <small>(optional)</small></label>
+        <textarea id="f-offer" name="offer" rows="3" placeholder="For example, a $79 winter safety check"></textarea>
+      </div>
+      <div class="hp" aria-hidden="true"><label for="f-gotcha">Leave this empty</label><input id="f-gotcha" type="text" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="_subject" value="Sample campaign request">
+      <button class="btn btn-primary" type="submit">Send me my sample campaign <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <!-- Calendly: once the link exists, add here:
+      <a class="btn btn-secondary" href="https://calendly.com/...">Or book a 15-min call</a> -->
+      <p class="form-status" role="alert"></p>
+      <div class="form-done" role="status">
+        <h3>Thanks, it's on its way to me.</h3>
+        <p>I'll reply within one business day with your sample campaign.</p>
+      </div>
+    </form>
   </div>
 </section>
 
@@ -500,7 +596,7 @@
 <footer>
   <div class="wrap">
     <div>&copy; <span id="year">2026</span> Booked Again</div>
-    <div><a href="mailto:aymane@bookedagain.me">aymane@bookedagain.me</a></div>
+    <div class="footer-links"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="mailto:aymane@bookedagain.me">aymane@bookedagain.me</a></div>
   </div>
 </footer>
 
@@ -524,6 +620,38 @@
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
   }
+
+  // Contact form: send without leaving the page. Without JS it posts to Formspree normally.
+  var form = document.getElementById("sample-form");
+  var statusEl = form.querySelector(".form-status");
+  var submitBtn = form.querySelector('button[type="submit"]');
+  var submitHTML = submitBtn.innerHTML;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    statusEl.textContent = "";
+    var data = new FormData(form);
+    if (data.get("_gotcha")) return;
+
+    // Until the Formspree ID is set, open the visitor's email app with their answers filled in
+    if (form.action.indexOf("YOUR_FORM_ID") !== -1) {
+      var lines = [];
+      data.forEach(function (v, k) { if (k.charAt(0) !== "_" && v) lines.push(k.replace("_", " ") + ": " + v); });
+      window.location.href = "mailto:aymane@bookedagain.me?subject=" + encodeURIComponent("Sample campaign request") + "&body=" + encodeURIComponent(lines.join("\n"));
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending…";
+    fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" } })
+      .then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        form.classList.add("sent");
+      })
+      .catch(function () {
+        statusEl.textContent = "That didn't go through. Please try again, or email aymane@bookedagain.me.";
+      })
+      .then(function () { submitBtn.disabled = false; submitBtn.innerHTML = submitHTML; });
+  });
 </script>
 </body>
 </html>
