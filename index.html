@@ -534,8 +534,7 @@
       <p class="section-desc reveal">Tell me a little about your company and the offer you'd like to run. I'll reply with a free sample campaign written for you.</p>
       <p class="closing-alt reveal">Prefer email? <a href="mailto:aymane@bookedagain.me?subject=Sample%20campaign%20for%20my%20company">aymane@bookedagain.me</a></p>
     </div>
-    <!-- Formspree: replace YOUR_FORM_ID with the form's ID from formspree.io before publishing. -->
-    <form class="form-card reveal" id="sample-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" aria-label="Ask for a free sample campaign">
+    <form class="form-card reveal" id="sample-form" action="https://formspree.io/f/mdezjrpb" method="POST" aria-label="Ask for a free sample campaign">
       <div class="field">
         <label for="f-name">Your name</label>
         <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -632,14 +631,6 @@
     statusEl.textContent = "";
     var data = new FormData(form);
     if (data.get("_gotcha")) return;
-
-    // Until the Formspree ID is set, open the visitor's email app with their answers filled in
-    if (form.action.indexOf("YOUR_FORM_ID") !== -1) {
-      var lines = [];
-      data.forEach(function (v, k) { if (k.charAt(0) !== "_" && v) lines.push(k.replace("_", " ") + ": " + v); });
-      window.location.href = "mailto:aymane@bookedagain.me?subject=" + encodeURIComponent("Sample campaign request") + "&body=" + encodeURIComponent(lines.join("\n"));
-      return;
-    }
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Sending…";
